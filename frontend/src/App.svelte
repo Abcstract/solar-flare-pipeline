@@ -28,13 +28,16 @@
 {:else if detailError}
   <p>Could not load flare details.</p>
 {:else if selectedFlare}
-  <h2>Flare details</h2>
-  <p>ID: {selectedFlare.flare_id}</p>
-  <p>Class: {selectedFlare.class_type ?? "Unknown"}</p>
-  <p>Start: {formatTime(selectedFlare.start_time)} UTC</p>
-  <p>Peak: {formatTime(selectedFlare.peak_time)} UTC</p>
-  <p>Duration: {selectedFlare.duration_minutes ?? "Unknown"} minutes</p>
-  <p>Active region: {selectedFlare.active_region ?? "Unknown"}</p>
+  <div class="flare-details">
+    <h2>Flare details</h2>
+    <p>ID: {selectedFlare.flare_id}</p>
+    <p>Class: {selectedFlare.class_type ?? "Unknown"}</p>
+    <p>Start: {formatTime(selectedFlare.start_time)} UTC</p>
+    <p>Peak: {formatTime(selectedFlare.peak_time)} UTC</p>
+    <p>Duration: {selectedFlare.duration_minutes ?? "Unknown"} minutes</p>
+    <p>Active region: {selectedFlare.active_region ?? "Unknown"}</p>
+    <button onclick={() => {selectedFlare = null}}>Close</button>
+  </div>
 {/if}
 
 {#if loading}
@@ -219,6 +222,16 @@
 
   tbody tr {
     border-bottom: 1px solid #e0e0e0;
+  }
+
+  .flare-details {
+    width: fit-content;
+    max-width: 100%;
+    margin: 1rem auto;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: left;
   }
 
 </style>
