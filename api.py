@@ -11,7 +11,10 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://solar-flare-pipeline.solar-flares.workers.dev"
+    ],
     allow_methods=["GET"],
     allow_headers=["*"]
 )
