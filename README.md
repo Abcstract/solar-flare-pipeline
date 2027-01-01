@@ -1,7 +1,8 @@
 # Solar Flare Pipeline
 
 A solar flare dashboard powered by a Python data pipeline. The pipeline retrieves data from NASA, processes it, and stores it in PostgreSQL. A FastAPI backend serves the data to a Svelte frontend.
-https://solar-flare-pipeline.solar-flares.workers.dev
+
+**Link:** https://solar-flare-pipeline.solar-flares.workers.dev
 
 ## Technologies
 
