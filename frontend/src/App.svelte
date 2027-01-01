@@ -1,7 +1,8 @@
 <h1>Solar Flare Dashboard</h1>
 <p>Explore solar flare data collected from NASA.</p>
+<p>Click a flare class to see its details.</p>
 
-<div>
+<div class="filters">
   <label>
     Flare class:
     <input type="text" bind:value={classType} placeholder="e.g. M3.5" />
@@ -37,7 +38,10 @@
 {/if}
 
 {#if loading}
-  <p>Loading flares... This may take a minute.</p>
+  <div class="loading-message" role="status">
+    <p>Loading solar flare data...</p>
+    <p>The server may take a moment to start. Thanks for your patience!</p>
+  </div>
 {:else if error}
   <p>Could not load flare data. Please try again later.</p>
 {:else if flares.length === 0}
@@ -57,9 +61,9 @@
       {#each flares as flare}
         <tr>
           <td>
-            <button onclick={() => {loadFlare(flare.flare_id)}}>
-            {flare.class_type ?? "Unknown"}
-          </button>
+            <button class="flare-button" onclick={() => {loadFlare(flare.flare_id)}}>
+              {flare.class_type ?? "Unknown"}
+            </button>
           </td>
           <td>{formatTime(flare.start_time)}</td>
           <td>{flare.duration_minutes ?? "Unknown"}</td>
@@ -171,4 +175,50 @@
     margin: 0 auto;
     text-align: left;
   }
+
+  .loading-message {
+    margin: 2rem auto;
+    padding: 1rem;
+    width: fit-content;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 1rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0.25rem;
+  }
+
+  .flare-button {
+    color: #2457a7;
+    font-size: 1rem;
+    padding: 0.2rem 0.75rem;
+    cursor: pointer;
+  }
+
+  .flare-button:hover {
+    background-color: #dce8f8;
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: center;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+  }
+
 </style>
