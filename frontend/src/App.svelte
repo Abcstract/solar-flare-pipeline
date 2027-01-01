@@ -37,7 +37,7 @@
 {/if}
 
 {#if loading}
-  <p>Loading flares...</p>
+  <p>Loading flares... This may take a minute.</p>
 {:else if error}
   <p>Could not load flare data. Please try again later.</p>
 {:else if flares.length === 0}
